@@ -3,7 +3,15 @@
 {% block breadcrumb %}Incident QI-{{'%04d'|format(record.id)}}{% endblock %}
 {% block content %}
 <section class="page-heading">
-<div><p class="eyebrow">QI-{{'%04d'|format(record.id)}} / {{record.source|upper}} / V{{record.version}}</p><h1>{{record.title}}</h1><div class="actions"><span class="chip status-{{record.status}}">{{record.status|capitalize}}</span><span class="chip priority-{{record.priority}}">{{record.priority|capitalize}} priority</span><span class="muted small">{{(record.team or 'unassigned')|capitalize}}</span></div></div>
+<div><p class="eyebrow">QI-{{'%04d'|format(record.id)}} / {{record.source|upper}} / V{{record.version}}</p><h1>{{record.title}}</h1><div class="actions"><span class="chip status-{{record.status}}">{{record.status|capitalize}}</span><span class="chip priority-{{record.priority}}">{{record.priority|capitalize}} priority</span><span class="muted small">{{(record.team or 'unassigned')|capitalize}}</span></div>
+{% if g.user.role=='engineer' %}
+{% if record.status=='open' and not record.team %}
+<div class="actions detail-shortcuts"><a class="button primary" href="#responsible-team">Assign responsible team</a></div>
+{% elif transitions and record.team %}
+<div class="actions detail-shortcuts"><a class="button primary" href="#lifecycle-action">Go to lifecycle action</a></div>
+{% endif %}
+{% endif %}
+</div>
 <div class="actions"><a class="button secondary" href="{{url_for('overview')}}">Back to register</a><a class="button secondary" href="{{url_for('incident_api',iid=record.id)}}">View JSON</a></div>
 </section>
 <div class="detail-grid">
@@ -40,14 +48,14 @@
 </section>
 {% if g.user.role=='engineer' %}
 {% if record.status in ('open','investigating') %}
-<section class="panel form-panel"><h2>Responsible team</h2><form method="post" action="{{url_for('assign_team',iid=record.id)}}" class="form-stack">
+<section class="panel form-panel"><h2 id="responsible-team" class="detail-action-heading" tabindex="-1">Responsible team</h2><form method="post" action="{{url_for('assign_team',iid=record.id)}}" class="form-stack">
 <input type="hidden" name="csrf" value="{{csrf_token()}}"><input type="hidden" name="version" value="{{record.version}}">
 <label>Team<select name="team" aria-label="Team" required><option value="" disabled {% if not record.team %}selected{% endif %}>Choose a team</option>{% for t in teams %}<option value="{{t}}" {% if record.team==t %}selected{% endif %}>{{t|capitalize}}</option>{% endfor %}</select></label>
 <label>Assignment reason<textarea name="reason" rows="2" required maxlength="500"></textarea></label><button class="button secondary" type="submit">Assign team</button>
 </form></section>
 {% endif %}
 {% if transitions %}
-<section class="panel form-panel"><h2>Lifecycle action</h2>{% if not record.team %}<p class="notice info">Assign a responsible team before starting investigation.</p>{% else %}
+<section class="panel form-panel"><h2{% if record.team %} id="lifecycle-action" class="detail-action-heading" tabindex="-1"{% endif %}>Lifecycle action</h2>{% if not record.team %}<p class="notice info">Assign a responsible team before starting investigation.</p>{% else %}
 <form method="post" action="{{url_for('change_status',iid=record.id)}}" class="form-stack">
 <input type="hidden" name="csrf" value="{{csrf_token()}}"><input type="hidden" name="version" value="{{record.version}}">
 <label>Next status<select name="status" aria-label="Next status" required>{% for s in transitions %}<option value="{{s}}">{{s|capitalize}}</option>{% endfor %}</select></label>
