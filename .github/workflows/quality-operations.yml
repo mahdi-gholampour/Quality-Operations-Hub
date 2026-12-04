@@ -1,0 +1,119 @@
+name: Standalone quality verification
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ['3.12', '3.13']
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Install, lint, test and measure coverage
+        run: |
+          python -m venv "$RUNNER_TEMP/quality-venv"
+          source "$RUNNER_TEMP/quality-venv/bin/activate"
+          echo "$RUNNER_TEMP/quality-venv/bin" >> "$GITHUB_PATH"
+          bash tools/verify_sample.sh
+      - name: Reproduce both routing suites and recovery exercise
+        run: |
+          python -m compileall -q quality_hub tests tools
+          python -m quality_hub evaluate-routing --output outputs/routing.json
+          python tools/check_routing.py outputs/routing.json evidence/routing-reference.json
+          python -m quality_hub evaluate-routing --suite challenge --output outputs/routing-challenge.json
+          python tools/check_routing.py outputs/routing-challenge.json evidence/routing-challenge-results.json
+          python -m quality_hub rehearse-recovery --output outputs/recovery.json
+          cat outputs/recovery.json
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: quality-py${{ matrix.python }}
+          path: outputs/
+          if-no-files-found: error
+          retention-days: 30
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - name: Install browser dependencies in an isolated environment
+        run: |
+          python -m venv "$RUNNER_TEMP/browser-venv"
+          source "$RUNNER_TEMP/browser-venv/bin/activate"
+          echo "$RUNNER_TEMP/browser-venv/bin" >> "$GITHUB_PATH"
+          mkdir -p outputs
+          python -m pip install --report outputs/browser-install.json -r requirements-browser.txt
+          python -m pip check
+          python -m playwright install --with-deps chromium
+      - name: Exercise actual UI in Chromium
+        run: PYTHONPATH=. python tools/browser_check.py outputs/browser
+      - name: Record screenshot digests
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import hashlib
+          for p in sorted(Path('outputs/browser').glob('*.jpg')):
+              print('SCREENSHOT_SHA256', p.name, hashlib.sha256(p.read_bytes()).hexdigest())
+          PY
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: quality-browser-evidence
+          path: |
+            outputs/browser/
+            outputs/browser-install.json
+          if-no-files-found: error
+          retention-days: 30
+  evidence:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - name: Verify historical evidence and local paths
+        run: python tools/check_evidence.py
+      - name: Check reachable history for selected credential patterns
+        run: python tools/check_public_history.py
+  dependency-audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - name: Install auditor
+        run: python -m pip install pip-audit==2.9.0
+      - name: Audit pinned runtime dependencies
+        run: |
+          mkdir -p outputs/audit
+          python -m pip_audit --disable-pip --no-deps -r requirements.txt --format json --output outputs/audit/runtime.json
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: runtime-dependency-audit
+          path: outputs/audit/
+          if-no-files-found: warn
+          retention-days: 30

@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block title %}Request not completed{% endblock %}
+{% block breadcrumb %}Request not completed{% endblock %}
+{% macro error_panel() %}<section class="panel form-panel"><p class="eyebrow">REQUEST / {{code}}</p><h1>Request not completed</h1><p role="alert">{{message}}</p><a class="button primary" href="{{url_for('overview') if g.user else url_for('login')}}">Return to workspace</a></section>{% endmacro %}
+{% block content %}{{error_panel()}}{% endblock %}
+{% block anonymous %}{{error_panel()}}{% endblock %}

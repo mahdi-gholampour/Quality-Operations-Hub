@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Process insights{% endblock %}
+{% block breadcrumb %}Process insights{% endblock %}
+{% block content %}
+<div class="page-heading"><div><p class="eyebrow">Operational analysis</p><h1>Process insights</h1><p class="muted">Find ownership gaps, review priorities and investigate repeated work.</p></div><div class="actions"><a class="button secondary" href="{{ url_for('process_api') }}">View JSON</a></div></div>
+<div class="notice">Fictional local records only. Current backlog and all-history cohort, not factory output, OEE, or SLA compliance.</div>
+<div class="charts">
+<section class="panel insight-card"><h2>Unassigned active incidents</h2>
+<p class="muted small">Active incidents without a confirmed team / all active incidents.</p>
+<div class="insight-value">{{ insights.unassigned_active.numerator }} / {{ insights.unassigned_active.denominator }} <span>{% if insights.unassigned_active.percent is not none %}{{ insights.unassigned_active.percent }}%{% else %}N/A{% endif %}</span></div>
+{% if insights.unassigned_active.denominator %}<progress aria-label="Unassigned active incidents" value="{{ insights.unassigned_active.numerator }}" max="{{ insights.unassigned_active.denominator }}"></progress>{% else %}<p class="small muted">No active incidents.</p>{% endif %}
+<p class="small muted">Review ownership before starting investigation.</p>
+<a class="button secondary compact" href="{{ url_for('overview',status='active',team='unassigned') }}">Review unassigned queue</a></section>
+<section class="panel insight-card"><h2>Cases returned to investigation</h2>
+<p class="muted small">Distinct incidents reopened after resolution / distinct incidents ever resolved.</p>
+<div class="insight-value">{{ insights.reopened_cases.numerator }} / {{ insights.reopened_cases.denominator }} <span>{% if insights.reopened_cases.percent is not none %}{{ insights.reopened_cases.percent }}%{% else %}N/A{% endif %}</span></div>
+{% if insights.reopened_cases.denominator %}<progress aria-label="Reopened case share" value="{{ insights.reopened_cases.numerator }}" max="{{ insights.reopened_cases.denominator }}"></progress>{% else %}<p class="small muted">No resolved history.</p>{% endif %}
+<p class="small muted">{{ insights.reopen_events }} reopen events. Review corrective-action evidence.</p>
+<a class="button secondary compact" href="{{ url_for('overview',history='reopened') }}">Review reopened cases</a></section>
+</div>
+<section class="panel register" aria-label="Active backlog by area">
+<div class="section-title register-title"><div><h2>Active backlog by area</h2><p class="small muted">{{ insights.active }} active · {{ insights.high_priority_active }} high priority. Open plus investigating.</p></div><a class="button secondary compact" href="{{ url_for('overview',status='active',priority='high') }}">High-priority queue</a></div>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable backlog summary">
+<table class="backlog-table"><thead><tr><th>Area</th><th>Active</th><th>Unassigned</th><th>High priority</th></tr></thead><tbody>
+{% for row in insights.areas %}<tr><td><a class="incident-link" href="{{ url_for('overview',area=row.area,status='active') }}">{{ row.area|capitalize }}</a></td><td>{{ row.active }}</td><td>{{ row.unassigned }}</td><td>{{ row.high_priority }}</td></tr>{% else %}<tr><td colspan="4" class="empty">No active incidents.</td></tr>{% endfor %}
+</tbody></table></div></section>
+{% endblock %}

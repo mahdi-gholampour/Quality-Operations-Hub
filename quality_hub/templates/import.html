@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% from "fields.html" import context_fields %}
+{% block title %}Import inspection{% endblock %}
+{% block breadcrumb %}Import inspection{% endblock %}
+{% block content %}
+<section class="page-heading"><div><p class="eyebrow">01 / CONNECT</p><h1>Import inspection evidence</h1><p class="muted">Convert a public steel-inspection-lab advisory record into a quality incident.</p></div><a class="button secondary" href="{{url_for('overview')}}">Back to register</a></section>
+<div class="detail-grid">
+<section class="panel form-panel"><h2>Inspection record</h2><form method="post" enctype="multipart/form-data" class="form-stack">
+<input type="hidden" name="csrf" value="{{csrf_token()}}">
+<label>Inspection JSON file<input type="file" name="inspection" accept=".json,application/json" required><span class="small muted">Schema v1 · maximum 128 KiB · advisory records only</span></label>
+{{context_fields(areas)}}
+<button class="button primary" type="submit">Import for review</button>
+</form></section>
+<aside class="panel guide"><p class="eyebrow">INTEGRATION CONTRACT</p><h2>Validate before recording</h2><p>Geometry, region counts, review flag and image SHA-256 are checked. The normalized record is stored with its digest.</p><p>Repeated uploads for the same context return the existing incident. A conflicting asset or batch is rejected.</p><div class="notice info">No-anomaly frames are not incidents. This is not a complete inspection-throughput ledger.</div></aside>
+</div>
+{% endblock %}

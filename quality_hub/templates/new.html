@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% from "fields.html" import context_fields %}
+{% block title %}Record incident{% endblock %}
+{% block breadcrumb %}Record incident{% endblock %}
+{% block content %}
+<section class="page-heading"><div><p class="eyebrow">01 / CAPTURE</p><h1>Record an incident</h1><p class="muted">Create a traceable issue for a fictional production asset or batch.</p></div><a class="button secondary" href="{{url_for('overview')}}">Back to register</a></section>
+<div class="detail-grid">
+<section class="panel form-panel"><h2>Incident details</h2>
+<form method="post" class="form-stack">
+<input type="hidden" name="csrf" value="{{csrf_token()}}">
+<label>Title<input name="title" maxlength="100" required placeholder="e.g. Camera lighting variation"></label>
+<label>Description<textarea name="note" rows="5" maxlength="2000" required placeholder="Describe the observation, not an assumed root cause."></textarea></label>
+{{context_fields(areas)}}
+<label>Priority<select name="priority" aria-label="Priority">{% for p in priorities %}<option value="{{p}}" {% if p=='normal'%}selected{% endif %}>{{p|capitalize}}</option>{% endfor %}</select></label>
+<button class="button primary" type="submit">Create incident</button>
+</form>
+</section>
+<aside class="panel guide"><p class="eyebrow">REVIEW POLICY</p><h2>What happens next?</h2><p>The incident starts open and unassigned. The small text classifier may suggest a team based on known English terms.</p><p>An engineer confirms the responsible team and advances the lifecycle. Every change is audited.</p><div class="notice info">Use fictional descriptions only. No automatic release, rejection or equipment control.</div></aside>
+</div>
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Sign in{% endblock %}
+{% block anonymous %}
+<div class="auth-intro">
+  <div class="brand"><span class="brand-mark">Q</span><span>Quality<span class="brand-small">OPERATIONS HUB</span></span></div>
+  <p class="eyebrow">INDUSTRIAL INFORMATION SYSTEMS</p>
+  <h1>From inspection<br>to resolution.</h1>
+  <p>Traceable quality events, responsible teams and a human-reviewed lifecycle in one local workspace.</p>
+  <div class="auth-features"><span>01 / Capture</span><span>02 / Investigate</span><span>03 / Verify</span></div>
+  <p class="small">This is a fictional engineering lab, not a live factory service.</p>
+</div>
+<div class="auth-panel panel">
+  <p class="eyebrow">LOCAL WORKSPACE</p>
+  <h2>Sign in</h2>
+  <p class="muted">Use the local credentials generated when the demo database was initialized.</p>
+  {% if error %}<p class="notice error" role="alert">{{ error }}</p>{% endif %}
+  <form method="post" class="form-stack">
+    <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+    <label>Username<input name="username" required maxlength="40" autocomplete="username"></label>
+    <label>Password<input type="password" name="password" required maxlength="256" autocomplete="current-password"></label>
+    <button class="button primary" type="submit">Sign in</button>
+  </form>
+  <p class="small muted">Operator: record and review. Engineer: assign and manage lifecycle.</p>
+</div>
+{% endblock %}

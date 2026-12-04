@@ -1,0 +1,82 @@
+[
+  {
+    "team": "quality",
+    "text": "Thin longitudinal mark discovered during visual inspection."
+  },
+  {
+    "team": "quality",
+    "text": "Reference artwork and color variation on printed sheet."
+  },
+  {
+    "team": "quality",
+    "text": "The mill finish has a discontinuity; reject decision pending."
+  },
+  {
+    "team": "quality",
+    "text": "Visible patch after coating, compare mask and annotation."
+  },
+  {
+    "team": "maintenance",
+    "text": "Actuator chatter near the roller; technician to inspect."
+  },
+  {
+    "team": "maintenance",
+    "text": "Camera focus drifts after warm-up; calibration required."
+  },
+  {
+    "team": "maintenance",
+    "text": "Unusual acoustic signature from a spindle."
+  },
+  {
+    "team": "maintenance",
+    "text": "Cooling loop pump seal and pressure drop."
+  },
+  {
+    "team": "data",
+    "text": "Duplicated serial numbers in the historian."
+  },
+  {
+    "team": "data",
+    "text": "Export mapping produces inconsistent batch identifier."
+  },
+  {
+    "team": "data",
+    "text": "Telemetry clock offset across gateways."
+  },
+  {
+    "team": "data",
+    "text": "Schema validation rejects sensor timestamp record."
+  },
+  {
+    "team": "operations",
+    "text": "Material queue at the transfer station is blocked."
+  },
+  {
+    "team": "operations",
+    "text": "Throughput target not reached after changeover."
+  },
+  {
+    "team": "operations",
+    "text": "Dispatcher revised the coil schedule for next shift."
+  },
+  {
+    "team": "operations",
+    "text": "Forklift congestion and staffing gap on packing."
+  },
+  {
+    "team": null,
+    "text": "camera calibration and database timestamp discrepancy"
+  },
+  {
+    "team": null,
+    "text": "pump pressure drop after batch import"
+  },
+  {
+    "team": null,
+    "text": "urgent please investigate"
+  },
+  {
+    "team": null,
+    "text": "line defect and coil scratch schedule"
+  }
+]

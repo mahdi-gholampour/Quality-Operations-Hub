@@ -1,0 +1,20 @@
+{
+  "images": [
+    {
+      "job_id": 144966891185,
+      "path": "evidence/process-insights.jpg",
+      "run_id": 47311256534,
+      "sha256": "310c798b7a436840a37ffae0ff346793e3e02acfa490c4e636cfa00032072cd2",
+      "source_commit": "6fb0cee0c89d5c4a4fccf75e97f7b2b55d699fa3"
+    },
+    {
+      "job_id": 144966891185,
+      "path": "evidence/process-mobile.jpg",
+      "run_id": 47311256534,
+      "sha256": "f097ed0f6c0f69897149c2cbcfe0ff398ad12f7d2724dbc162abc8034d2b13c3",
+      "source_commit": "6fb0cee0c89d5c4a4fccf75e97f7b2b55d699fa3"
+    }
+  ],
+  "scope": "Only actual CI-generated images; historical captures, not live deployment.",
+  "source_repository": "mahdi-gholampour/mahdi-gholampour"
+}

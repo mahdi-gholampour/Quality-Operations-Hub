@@ -1,0 +1,85 @@
+{
+  "verified_commit": "3d6b5772e8f2c3fba9a84d16ef76d7bff29243d9",
+  "run_id": 47211941008,
+  "jobs": [
+    {
+      "id": 144631340505,
+      "role": "verify Python 3.12",
+      "conclusion": "success"
+    },
+    {
+      "id": 144631341086,
+      "role": "verify Python 3.13",
+      "conclusion": "success"
+    },
+    {
+      "id": 144631340816,
+      "role": "Chromium browser",
+      "conclusion": "success"
+    }
+  ],
+  "tests_per_python": 63,
+  "basic_reference_match": true,
+  "cross_version_basic_match": true,
+  "cross_version_challenge_match": true,
+  "environments": [
+    {
+      "python": "3.12.16",
+      "dependencies": [
+        "blinker==1.9.0",
+        "click==8.5.1",
+        "Flask==3.1.3",
+        "itsdangerous==2.2.0",
+        "Jinja2==3.1.6",
+        "MarkupSafe==3.0.4",
+        "Werkzeug==3.1.9"
+      ]
+    },
+    {
+      "python": "3.13.18",
+      "dependencies": [
+        "blinker==1.9.0",
+        "click==8.5.1",
+        "Flask==3.1.3",
+        "itsdangerous==2.2.0",
+        "Jinja2==3.1.6",
+        "MarkupSafe==3.0.4",
+        "Werkzeug==3.1.9"
+      ]
+    }
+  ],
+  "browser": {
+    "checks": [
+      "desktop dashboard and seeded records",
+      "operator file import idempotence and read-only lifecycle",
+      "manual create and advisory routing without automatic assignment",
+      "engineer assignment, full lifecycle and five-event audit trail",
+      "filtered register and actual CSV download",
+      "imported inspection traceability and investigation",
+      "390px mobile dashboard and detail without page overflow"
+    ],
+    "passed": 7,
+    "scope": "Real Chromium; isolated fictional database; desktop and mobile viewport."
+  },
+  "screenshots": [
+    {
+      "file": "dashboard.jpg",
+      "sha256": "255791767b5c7b4af005df6df968318c6abf4c43b77c9a032f1907de8b281f65",
+      "git_blob": "00b720b0ec1befdbf768a60ec824e6e91d7067e3",
+      "description": "Full desktop dashboard before the browser scenario; 10 synthetic incidents."
+    },
+    {
+      "file": "incident.jpg",
+      "sha256": "e1d85890c6291193944b738e873cf6ea804e1e486af97505710ded57504291f8",
+      "git_blob": "8040af7d473ac0ca9a91af309da0971eb95561f9",
+      "description": "Full desktop imported inspection detail, version 3 after human assignment and investigation."
+    },
+    {
+      "file": "mobile.jpg",
+      "sha256": "e62a9d5d6fd8419fbddb60e527f568180c3f8cce82d1768820c25920eae1aeb1",
+      "git_blob": "632626332f03e2531e11976c13ce465464a8164a",
+      "description": "390px mobile viewport after browser mutations; 11 synthetic incidents."
+    }
+  ],
+  "scope": "Synthetic data and local demonstration; screenshots transferred from final CI output."
+}

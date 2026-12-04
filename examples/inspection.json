@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "shape_hw": [
+    144,
+    216
+  ],
+  "settings": {
+    "method": "detrended",
+    "threshold": 8,
+    "min_area": 12
+  },
+  "status": "review_required",
+  "quality_reason": null,
+  "operator_review_required": true,
+  "flagged_pixels": 166,
+  "regions": [
+    {
+      "region_id": 1,
+      "bbox_xyxy": [
+        26,
+        66,
+        99,
+        88
+      ],
+      "area_px": 166,
+      "peak_residual": 49
+    }
+  ],
+  "evidence_scope": "Contrast anomalies only; no automatic product acceptance or rejection.",
+  "image_sha256": "eb63ba2b11cc42d49f3026a22b2c45d4787a2e17af2fd28e3137e39102b74e9c"
+}

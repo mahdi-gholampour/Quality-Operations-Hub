@@ -1,0 +1,130 @@
+[
+  {
+    "team": "quality",
+    "text": "scratch region mask needs defect review"
+  },
+  {
+    "team": "quality",
+    "text": "localized print color deviation against reference"
+  },
+  {
+    "team": "quality",
+    "text": "surface pit defect inspection evidence"
+  },
+  {
+    "team": "quality",
+    "text": "coating anomaly mask flagged pixels"
+  },
+  {
+    "team": "quality",
+    "text": "verify defect annotation threshold"
+  },
+  {
+    "team": "quality",
+    "text": "surface crack contamination inspection"
+  },
+  {
+    "team": "maintenance",
+    "text": "pump bearing vibration and coolant leak"
+  },
+  {
+    "team": "maintenance",
+    "text": "lighting calibration camera focus problem"
+  },
+  {
+    "team": "maintenance",
+    "text": "gearbox motor fault requires repair"
+  },
+  {
+    "team": "maintenance",
+    "text": "sensor acquisition failure camera lens"
+  },
+  {
+    "team": "maintenance",
+    "text": "hydraulic pressure seal leak"
+  },
+  {
+    "team": "maintenance",
+    "text": "overheating equipment bearing noise"
+  },
+  {
+    "team": "data",
+    "text": "missing timestamp and batch identifier"
+  },
+  {
+    "team": "data",
+    "text": "duplicate event database record"
+  },
+  {
+    "team": "data",
+    "text": "invalid schema ingestion metadata"
+  },
+  {
+    "team": "data",
+    "text": "csv export mapping record mismatch"
+  },
+  {
+    "team": "data",
+    "text": "database query reconciliation consistency"
+  },
+  {
+    "team": "data",
+    "text": "import batch metadata validation"
+  },
+  {
+    "team": "operations",
+    "text": "shift plan material dispatch delay"
+  },
+  {
+    "team": "operations",
+    "text": "coil transfer line waiting"
+  },
+  {
+    "team": "operations",
+    "text": "production order shift schedule"
+  },
+  {
+    "team": "operations",
+    "text": "operator handover work queue"
+  },
+  {
+    "team": "operations",
+    "text": "material flow logistics operation"
+  },
+  {
+    "team": "operations",
+    "text": "coil movement dispatch schedule"
+  },
+  {
+    "team": null,
+    "text": "please take a look"
+  },
+  {
+    "team": null,
+    "text": "lunch menu tomorrow"
+  },
+  {
+    "team": null,
+    "text": "unknown issue 12345"
+  },
+  {
+    "team": null,
+    "text": "سلام این مورد را بررسی کنید"
+  },
+  {
+    "team": null,
+    "text": "motor database coil defect"
+  },
+  {
+    "team": null,
+    "text": "camera record dispatch scratch"
+  },
+  {
+    "team": null,
+    "text": "blue sky astronomy telescope"
+  },
+  {
+    "team": null,
+    "text": "help"
+  }
+]

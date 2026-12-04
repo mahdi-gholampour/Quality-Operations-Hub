@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}QI-{{'%04d'|format(record.id)}}{% endblock %}
+{% block breadcrumb %}Incident QI-{{'%04d'|format(record.id)}}{% endblock %}
+{% block content %}
+<section class="page-heading">
+<div><p class="eyebrow">QI-{{'%04d'|format(record.id)}} / {{record.source|upper}} / V{{record.version}}</p><h1>{{record.title}}</h1><div class="actions"><span class="chip status-{{record.status}}">{{record.status|capitalize}}</span><span class="chip priority-{{record.priority}}">{{record.priority|capitalize}} priority</span><span class="muted small">{{(record.team or 'unassigned')|capitalize}}</span></div></div>
+<div class="actions"><a class="button secondary" href="{{url_for('overview')}}">Back to register</a><a class="button secondary" href="{{url_for('incident_api',iid=record.id)}}">View JSON</a></div>
+</section>
+<div class="detail-grid">
+<div class="detail-left">
+<section class="panel form-panel">
+<div class="section-title"><h2>Incident record</h2><span class="small muted">Version {{record.version}}</span></div>
+<dl class="facts"><div><dt>Area</dt><dd>{{record.area|capitalize}}</dd></div><div><dt>Asset</dt><dd>{{record.asset}}</dd></div><div><dt>Batch</dt><dd>{{record.batch}}</dd></div><div><dt>Recorded by</dt><dd>{{record.creator}}</dd></div></dl>
+<h3>Observation</h3><p class="preline">{{record.note}}</p>
+<p class="small muted">Created {{record.created_at}} · timestamps in UTC</p>
+</section>
+{% if record.inspection %}
+<section class="panel form-panel">
+<p class="eyebrow">SOURCE / PUBLIC INSPECTION LAB</p><h2>Inspection evidence</h2>
+<dl class="facts"><div><dt>Advisory status</dt><dd>{{record.inspection.status|replace('_',' ')}}</dd></div><div><dt>Flagged pixels</dt><dd>{{record.inspection.flagged_pixels}}</dd></div><div><dt>Regions</dt><dd>{{record.inspection.regions|length}}</dd></div><div><dt>Method</dt><dd>{{record.inspection.settings.method}}</dd></div></dl>
+{% if record.inspection.quality_reason %}<p>Quality reason: {{record.inspection.quality_reason}}</p>{% endif %}
+{% if record.inspection.regions %}<div class="table-scroll" tabindex="0" role="region" aria-label="Inspection region list"><table><thead><tr><th>Region</th><th>Box (xyxy)</th><th>Area</th></tr></thead><tbody>{% for r in record.inspection.regions %}<tr><td>{{r.region_id}}</td><td>{{r.bbox_xyxy|join(', ')}}</td><td>{{r.area_px}} px</td></tr>{% endfor %}</tbody></table></div>{% endif %}
+<p class="small muted">Image SHA-256</p><code class="digest">{{record.inspection.image_sha256}}</code>
+<p class="small muted">Record digest</p><code class="digest">{{record.source_digest}}</code>
+<p class="small muted">Digests identify supplied evidence; they do not prove source authenticity. No image is stored.</p>
+</section>
+{% endif %}
+<section class="panel form-panel"><div class="section-title"><h2>Audit history</h2><span class="small muted">{{events|length}} events</span></div>
+<ol class="timeline">{% for e in events %}<li><div class="event-top"><strong>{{e.kind|capitalize}} · {{e.new_value|capitalize}}</strong><span class="small muted">v{{e.incident_version}}</span></div><p class="preline">{{e.note}}</p><span class="small muted">{{e.actor}} · {{e.at}}</span></li>{% endfor %}</ol>
+</section>
+</div>
+<div class="detail-right">
+<section class="panel form-panel advice"><p class="eyebrow">ADVISORY / TEXT ROUTING</p><h2>Suggested responsibility</h2>
+<div class="suggestion">{{(record.suggestion.team or 'No suggestion')|capitalize}}</div>
+<p class="small muted">Model {{record.suggestion.model_version}} · {{record.suggestion.reason|replace('_',' ')}}</p>
+{% if record.suggestion.score is not none %}<p>Normalized model score <strong>{{'%.4f'|format(record.suggestion.score)}}</strong></p>{% endif %}
+<p>Known vocabulary coverage <strong>{{'%.1f'|format(record.suggestion.coverage*100)}}%</strong></p>
+{% if record.suggestion.known_terms %}<div class="terms">{% for term in record.suggestion.known_terms %}<span>{{term}}</span>{% endfor %}</div>{% endif %}
+<p class="small muted">Synthetic English training notes; score is not calibrated confidence. Suggestion never assigns a team.</p>
+</section>
+{% if g.user.role=='engineer' %}
+{% if record.status in ('open','investigating') %}
+<section class="panel form-panel"><h2>Responsible team</h2><form method="post" action="{{url_for('assign_team',iid=record.id)}}" class="form-stack">
+<input type="hidden" name="csrf" value="{{csrf_token()}}"><input type="hidden" name="version" value="{{record.version}}">
+<label>Team<select name="team" aria-label="Team" required><option value="" disabled {% if not record.team %}selected{% endif %}>Choose a team</option>{% for t in teams %}<option value="{{t}}" {% if record.team==t %}selected{% endif %}>{{t|capitalize}}</option>{% endfor %}</select></label>
+<label>Assignment reason<textarea name="reason" rows="2" required maxlength="500"></textarea></label><button class="button secondary" type="submit">Assign team</button>
+</form></section>
+{% endif %}
+{% if transitions %}
+<section class="panel form-panel"><h2>Lifecycle action</h2>{% if not record.team %}<p class="notice info">Assign a responsible team before starting investigation.</p>{% else %}
+<form method="post" action="{{url_for('change_status',iid=record.id)}}" class="form-stack">
+<input type="hidden" name="csrf" value="{{csrf_token()}}"><input type="hidden" name="version" value="{{record.version}}">
+<label>Next status<select name="status" aria-label="Next status" required>{% for s in transitions %}<option value="{{s}}">{{s|capitalize}}</option>{% endfor %}</select></label>
+<label>Action reason<textarea name="reason" rows="3" maxlength="500" required></textarea></label><button class="button primary" type="submit">Update status</button>
+</form>{% endif %}</section>
+{% else %}<div class="notice info">Closed record. Further updates are disabled.</div>{% endif %}
+{% else %}<div class="notice info">Operator access: create and read. An engineer must assign teams and change lifecycle status.</div>{% endif %}
+</div>
+</div>
+{% endblock %}

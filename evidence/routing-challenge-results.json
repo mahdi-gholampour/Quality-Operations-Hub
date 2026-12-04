@@ -1,0 +1,308 @@
+{
+  "model_version": "synthetic-nb-v1",
+  "training_examples": 48,
+  "evaluation_examples": 20,
+  "labeled": 16,
+  "labeled_suggested": 8,
+  "correct_suggestions": 8,
+  "labeled_abstained": 8,
+  "selective_accuracy": 1,
+  "coverage": 0.5,
+  "expected_abstention": 4,
+  "unexpected_suggestion": 1,
+  "confusion": {
+    "quality": {
+      "quality": 2,
+      "maintenance": 0,
+      "data": 0,
+      "operations": 0,
+      "abstain": 2
+    },
+    "maintenance": {
+      "quality": 0,
+      "maintenance": 2,
+      "data": 0,
+      "operations": 0,
+      "abstain": 2
+    },
+    "data": {
+      "quality": 0,
+      "maintenance": 0,
+      "data": 2,
+      "operations": 0,
+      "abstain": 2
+    },
+    "operations": {
+      "quality": 0,
+      "maintenance": 0,
+      "data": 0,
+      "operations": 2,
+      "abstain": 2
+    },
+    "abstain": {
+      "quality": 0,
+      "maintenance": 0,
+      "data": 0,
+      "operations": 1,
+      "abstain": 3
+    }
+  },
+  "rows": [
+    {
+      "expected": "quality",
+      "text": "Thin longitudinal mark discovered during visual inspection.",
+      "model_version": "synthetic-nb-v1",
+      "team": null,
+      "score": null,
+      "coverage": 0.142857,
+      "known_terms": [
+        "inspection"
+      ],
+      "reason": "insufficient_known_terms"
+    },
+    {
+      "expected": "quality",
+      "text": "Reference artwork and color variation on printed sheet.",
+      "model_version": "synthetic-nb-v1",
+      "team": "quality",
+      "score": 0.857143,
+      "coverage": 0.5,
+      "known_terms": [
+        "artwork",
+        "color",
+        "reference"
+      ],
+      "reason": "suggested"
+    },
+    {
+      "expected": "quality",
+      "text": "The mill finish has a discontinuity; reject decision pending.",
+      "model_version": "synthetic-nb-v1",
+      "team": null,
+      "score": null,
+      "coverage": 0,
+      "known_terms": [],
+      "reason": "insufficient_known_terms"
+    },
+    {
+      "expected": "quality",
+      "text": "Visible patch after coating, compare mask and annotation.",
+      "model_version": "synthetic-nb-v1",
+      "team": "quality",
+      "score": 0.909091,
+      "coverage": 0.428571,
+      "known_terms": [
+        "annotation",
+        "coating",
+        "mask"
+      ],
+      "reason": "suggested"
+    },
+    {
+      "expected": "maintenance",
+      "text": "Actuator chatter near the roller; technician to inspect.",
+      "model_version": "synthetic-nb-v1",
+      "team": null,
+      "score": null,
+      "coverage": 0,
+      "known_terms": [],
+      "reason": "insufficient_known_terms"
+    },
+    {
+      "expected": "maintenance",
+      "text": "Camera focus drifts after warm-up; calibration required.",
+      "model_version": "synthetic-nb-v1",
+      "team": "maintenance",
+      "score": 0.930233,
+      "coverage": 0.375,
+      "known_terms": [
+        "calibration",
+        "camera",
+        "focus"
+      ],
+      "reason": "suggested"
+    },
+    {
+      "expected": "maintenance",
+      "text": "Unusual acoustic signature from a spindle.",
+      "model_version": "synthetic-nb-v1",
+      "team": null,
+      "score": null,
+      "coverage": 0,
+      "known_terms": [],
+      "reason": "insufficient_known_terms"
+    },
+    {
+      "expected": "maintenance",
+      "text": "Cooling loop pump seal and pressure drop.",
+      "model_version": "synthetic-nb-v1",
+      "team": "maintenance",
+      "score": 0.888889,
+      "coverage": 0.5,
+      "known_terms": [
+        "pressure",
+        "pump",
+        "seal"
+      ],
+      "reason": "suggested"
+    },
+    {
+      "expected": "data",
+      "text": "Duplicated serial numbers in the historian.",
+      "model_version": "synthetic-nb-v1",
+      "team": null,
+      "score": null,
+      "coverage": 0,
+      "known_terms": [],
+      "reason": "insufficient_known_terms"
+    },
+    {
+      "expected": "data",
+      "text": "Export mapping produces inconsistent batch identifier.",
+      "model_version": "synthetic-nb-v1",
+      "team": "data",
+      "score": 0.981595,
+      "coverage": 0.666667,
+      "known_terms": [
+        "batch",
+        "export",
+        "identifier",
+        "mapping"
+      ],
+      "reason": "suggested"
+    },
+    {
+      "expected": "data",
+      "text": "Telemetry clock offset across gateways.",
+      "model_version": "synthetic-nb-v1",
+      "team": null,
+      "score": null,
+      "coverage": 0,
+      "known_terms": [],
+      "reason": "insufficient_known_terms"
+    },
+    {
+      "expected": "data",
+      "text": "Schema validation rejects sensor timestamp record.",
+      "model_version": "synthetic-nb-v1",
+      "team": "data",
+      "score": 0.97166,
+      "coverage": 0.833333,
+      "known_terms": [
+        "record",
+        "schema",
+        "sensor",
+        "timestamp",
+        "validation"
+      ],
+      "reason": "suggested"
+    },
+    {
+      "expected": "operations",
+      "text": "Material queue at the transfer station is blocked.",
+      "model_version": "synthetic-nb-v1",
+      "team": "operations",
+      "score": 0.941176,
+      "coverage": 0.6,
+      "known_terms": [
+        "material",
+        "queue",
+        "transfer"
+      ],
+      "reason": "suggested"
+    },
+    {
+      "expected": "operations",
+      "text": "Throughput target not reached after changeover.",
+      "model_version": "synthetic-nb-v1",
+      "team": null,
+      "score": null,
+      "coverage": 0,
+      "known_terms": [],
+      "reason": "insufficient_known_terms"
+    },
+    {
+      "expected": "operations",
+      "text": "Dispatcher revised the coil schedule for next shift.",
+      "model_version": "synthetic-nb-v1",
+      "team": "operations",
+      "score": 0.983607,
+      "coverage": 0.5,
+      "known_terms": [
+        "coil",
+        "schedule",
+        "shift"
+      ],
+      "reason": "suggested"
+    },
+    {
+      "expected": "operations",
+      "text": "Forklift congestion and staffing gap on packing.",
+      "model_version": "synthetic-nb-v1",
+      "team": null,
+      "score": null,
+      "coverage": 0.2,
+      "known_terms": [
+        "staffing"
+      ],
+      "reason": "insufficient_known_terms"
+    },
+    {
+      "expected": "abstain",
+      "text": "camera calibration and database timestamp discrepancy",
+      "model_version": "synthetic-nb-v1",
+      "team": null,
+      "score": 0.521739,
+      "coverage": 0.8,
+      "known_terms": [
+        "calibration",
+        "camera",
+        "database",
+        "timestamp"
+      ],
+      "reason": "ambiguous"
+    },
+    {
+      "expected": "abstain",
+      "text": "pump pressure drop after batch import",
+      "model_version": "synthetic-nb-v1",
+      "team": null,
+      "score": 0.533333,
+      "coverage": 0.666667,
+      "known_terms": [
+        "batch",
+        "import",
+        "pressure",
+        "pump"
+      ],
+      "reason": "ambiguous"
+    },
+    {
+      "expected": "abstain",
+      "text": "urgent please investigate",
+      "model_version": "synthetic-nb-v1",
+      "team": null,
+      "score": null,
+      "coverage": 0,
+      "known_terms": [],
+      "reason": "insufficient_known_terms"
+    },
+    {
+      "expected": "abstain",
+      "text": "line defect and coil scratch schedule",
+      "model_version": "synthetic-nb-v1",
+      "team": "operations",
+      "score": 0.8,
+      "coverage": 1,
+      "known_terms": [
+        "coil",
+        "defect",
+        "line",
+        "schedule",
+        "scratch"
+      ],
+      "reason": "suggested"
+    }
+  ],
+  "scope": "Hand-authored English synthetic notes only; uncalibrated advisory scores."
+}

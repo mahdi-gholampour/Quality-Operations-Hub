@@ -1,0 +1,7 @@
+{% macro context_fields(areas) %}
+<div class="field-grid">
+<label>Area<select name="area" aria-label="Area" required>{% for opt in areas %}<option value="{{opt}}" {% if opt=='inspection' %}selected{% endif %}>{{opt|capitalize}}</option>{% endfor %}</select></label>
+<label>Asset identifier<input name="asset" required maxlength="40" pattern="[A-Za-z0-9][A-Za-z0-9_.\-]{0,39}" placeholder="CAM-01"></label>
+<label>Batch identifier<input name="batch" required maxlength="40" pattern="[A-Za-z0-9][A-Za-z0-9_.\-]{0,39}" placeholder="DEMO-2601"></label>
+</div>
+{% endmacro %}

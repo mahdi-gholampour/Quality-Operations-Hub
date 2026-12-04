@@ -1,0 +1,194 @@
+[
+  {
+    "team": "quality",
+    "text": "surface defect inspection mask scratch"
+  },
+  {
+    "team": "quality",
+    "text": "surface pit anomaly quality inspection"
+  },
+  {
+    "team": "quality",
+    "text": "localized coating color deviation reference artwork"
+  },
+  {
+    "team": "quality",
+    "text": "defect annotation mask review quality"
+  },
+  {
+    "team": "quality",
+    "text": "surface crack scratch defect evidence"
+  },
+  {
+    "team": "quality",
+    "text": "inspection anomaly region quality review"
+  },
+  {
+    "team": "quality",
+    "text": "print spot color reference deviation"
+  },
+  {
+    "team": "quality",
+    "text": "surface contamination defect classification"
+  },
+  {
+    "team": "quality",
+    "text": "quality inspection flagged mask pixels"
+  },
+  {
+    "team": "quality",
+    "text": "surface defect evidence verify inspection"
+  },
+  {
+    "team": "quality",
+    "text": "defect threshold mask precision review"
+  },
+  {
+    "team": "quality",
+    "text": "scratch pit coating anomaly quality"
+  },
+  {
+    "team": "maintenance",
+    "text": "motor bearing vibration pump maintenance"
+  },
+  {
+    "team": "maintenance",
+    "text": "camera sensor calibration lighting acquisition"
+  },
+  {
+    "team": "maintenance",
+    "text": "hydraulic pump pressure leak repair"
+  },
+  {
+    "team": "maintenance",
+    "text": "equipment motor overheating bearing service"
+  },
+  {
+    "team": "maintenance",
+    "text": "camera lens focus lighting sensor"
+  },
+  {
+    "team": "maintenance",
+    "text": "conveyor drive motor fault vibration"
+  },
+  {
+    "team": "maintenance",
+    "text": "maintenance gearbox noise equipment repair"
+  },
+  {
+    "team": "maintenance",
+    "text": "sensor calibration camera acquisition failure"
+  },
+  {
+    "team": "maintenance",
+    "text": "pump seal leak coolant pressure"
+  },
+  {
+    "team": "maintenance",
+    "text": "equipment downtime repair bearing failure"
+  },
+  {
+    "team": "maintenance",
+    "text": "lighting calibration camera sensor image quality"
+  },
+  {
+    "team": "maintenance",
+    "text": "motor vibration temperature maintenance"
+  },
+  {
+    "team": "data",
+    "text": "database import batch identifier missing"
+  },
+  {
+    "team": "data",
+    "text": "timestamp mapping data record mismatch"
+  },
+  {
+    "team": "data",
+    "text": "duplicate inspection record database"
+  },
+  {
+    "team": "data",
+    "text": "schema validation metadata ingestion error"
+  },
+  {
+    "team": "data",
+    "text": "batch identifier timestamp missing metadata"
+  },
+  {
+    "team": "data",
+    "text": "database query records data consistency"
+  },
+  {
+    "team": "data",
+    "text": "csv import invalid schema data mapping"
+  },
+  {
+    "team": "data",
+    "text": "data pipeline duplicate event identifier"
+  },
+  {
+    "team": "data",
+    "text": "database record timestamp format validation"
+  },
+  {
+    "team": "data",
+    "text": "missing metadata asset batch import"
+  },
+  {
+    "team": "data",
+    "text": "record reconciliation data export mismatch"
+  },
+  {
+    "team": "data",
+    "text": "identifier mapping schema database ingestion"
+  },
+  {
+    "team": "operations",
+    "text": "shift production schedule dispatch material"
+  },
+  {
+    "team": "operations",
+    "text": "coil transfer waiting production line"
+  },
+  {
+    "team": "operations",
+    "text": "operator shift handover production plan"
+  },
+  {
+    "team": "operations",
+    "text": "material dispatch logistics schedule delay"
+  },
+  {
+    "team": "operations",
+    "text": "production order plan shift priority"
+  },
+  {
+    "team": "operations",
+    "text": "coil movement line transfer material"
+  },
+  {
+    "team": "operations",
+    "text": "shift staffing handover schedule operation"
+  },
+  {
+    "team": "operations",
+    "text": "production schedule coil dispatch conflict"
+  },
+  {
+    "team": "operations",
+    "text": "material flow waiting line operation"
+  },
+  {
+    "team": "operations",
+    "text": "dispatch production order transfer delay"
+  },
+  {
+    "team": "operations",
+    "text": "operator handover shift work queue"
+  },
+  {
+    "team": "operations",
+    "text": "coil inventory material schedule plan"
+  }
+]

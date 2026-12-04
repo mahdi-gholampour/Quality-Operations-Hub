@@ -1,0 +1,3 @@
+# Quality tools only; application runtime dependencies are per sample.
+coverage==7.8.2
+ruff==0.11.13

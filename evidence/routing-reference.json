@@ -1,0 +1,511 @@
+{
+  "model_version": "synthetic-nb-v1",
+  "training_examples": 48,
+  "evaluation_examples": 32,
+  "labeled": 24,
+  "labeled_suggested": 24,
+  "correct_suggestions": 24,
+  "labeled_abstained": 0,
+  "selective_accuracy": 1,
+  "coverage": 1,
+  "expected_abstention": 8,
+  "unexpected_suggestion": 0,
+  "confusion": {
+    "quality": {
+      "quality": 6,
+      "maintenance": 0,
+      "data": 0,
+      "operations": 0,
+      "abstain": 0
+    },
+    "maintenance": {
+      "quality": 0,
+      "maintenance": 6,
+      "data": 0,
+      "operations": 0,
+      "abstain": 0
+    },
+    "data": {
+      "quality": 0,
+      "maintenance": 0,
+      "data": 6,
+      "operations": 0,
+      "abstain": 0
+    },
+    "operations": {
+      "quality": 0,
+      "maintenance": 0,
+      "data": 0,
+      "operations": 6,
+      "abstain": 0
+    },
+    "abstain": {
+      "quality": 0,
+      "maintenance": 0,
+      "data": 0,
+      "operations": 0,
+      "abstain": 8
+    }
+  },
+  "rows": [
+    {
+      "expected": "quality",
+      "text": "scratch region mask needs defect review",
+      "model_version": "synthetic-nb-v1",
+      "team": "quality",
+      "score": 0.997329,
+      "coverage": 0.833333,
+      "known_terms": [
+        "defect",
+        "mask",
+        "region",
+        "review",
+        "scratch"
+      ],
+      "reason": "suggested"
+    },
+    {
+      "expected": "quality",
+      "text": "localized print color deviation against reference",
+      "model_version": "synthetic-nb-v1",
+      "team": "quality",
+      "score": 0.972973,
+      "coverage": 0.833333,
+      "known_terms": [
+        "color",
+        "deviation",
+        "localized",
+        "print",
+        "reference"
+      ],
+      "reason": "suggested"
+    },
+    {
+      "expected": "quality",
+      "text": "surface pit defect inspection evidence",
+      "model_version": "synthetic-nb-v1",
+      "team": "quality",
+      "score": 0.998239,
+      "coverage": 1,
+      "known_terms": [
+        "defect",
+        "evidence",
+        "inspection",
+        "pit",
+        "surface"
+      ],
+      "reason": "suggested"
+    },
+    {
+      "expected": "quality",
+      "text": "coating anomaly mask flagged pixels",
+      "model_version": "synthetic-nb-v1",
+      "team": "quality",
+      "score": 0.987654,
+      "coverage": 1,
+      "known_terms": [
+        "anomaly",
+        "coating",
+        "flagged",
+        "mask",
+        "pixels"
+      ],
+      "reason": "suggested"
+    },
+    {
+      "expected": "quality",
+      "text": "verify defect annotation threshold",
+      "model_version": "synthetic-nb-v1",
+      "team": "quality",
+      "score": 0.949153,
+      "coverage": 1,
+      "known_terms": [
+        "annotation",
+        "defect",
+        "threshold",
+        "verify"
+      ],
+      "reason": "suggested"
+    },
+    {
+      "expected": "quality",
+      "text": "surface crack contamination inspection",
+      "model_version": "synthetic-nb-v1",
+      "team": "quality",
+      "score": 0.972973,
+      "coverage": 1,
+      "known_terms": [
+        "contamination",
+        "crack",
+        "inspection",
+        "surface"
+      ],
+      "reason": "suggested"
+    },
+    {
+      "expected": "maintenance",
+      "text": "pump bearing vibration and coolant leak",
+      "model_version": "synthetic-nb-v1",
+      "team": "maintenance",
+      "score": 0.992248,
+      "coverage": 1,
+      "known_terms": [
+        "bearing",
+        "coolant",
+        "leak",
+        "pump",
+        "vibration"
+      ],
+      "reason": "suggested"
+    },
+    {
+      "expected": "maintenance",
+      "text": "lighting calibration camera focus problem",
+      "model_version": "synthetic-nb-v1",
+      "team": "maintenance",
+      "score": 0.981595,
+      "coverage": 0.8,
+      "known_terms": [
+        "calibration",
+        "camera",
+        "focus",
+        "lighting"
+      ],
+      "reason": "suggested"
+    },
+    {
+      "expected": "maintenance",
+      "text": "gearbox motor fault requires repair",
+      "model_version": "synthetic-nb-v1",
+      "team": "maintenance",
+      "score": 0.963855,
+      "coverage": 0.8,
+      "known_terms": [
+        "fault",
+        "gearbox",
+        "motor",
+        "repair"
+      ],
+      "reason": "suggested"
+    },
+    {
+      "expected": "maintenance",
+      "text": "sensor acquisition failure camera lens",
+      "model_version": "synthetic-nb-v1",
+      "team": "maintenance",
+      "score": 0.993377,
+      "coverage": 1,
+      "known_terms": [
+        "acquisition",
+        "camera",
+        "failure",
+        "lens",
+        "sensor"
+      ],
+      "reason": "suggested"
+    },
+    {
+      "expected": "maintenance",
+      "text": "hydraulic pressure seal leak",
+      "model_version": "synthetic-nb-v1",
+      "team": "maintenance",
+      "score": 0.923077,
+      "coverage": 1,
+      "known_terms": [
+        "hydraulic",
+        "leak",
+        "pressure",
+        "seal"
+      ],
+      "reason": "suggested"
+    },
+    {
+      "expected": "maintenance",
+      "text": "overheating equipment bearing noise",
+      "model_version": "synthetic-nb-v1",
+      "team": "maintenance",
+      "score": 0.955224,
+      "coverage": 1,
+      "known_terms": [
+        "bearing",
+        "equipment",
+        "noise",
+        "overheating"
+      ],
+      "reason": "suggested"
+    },
+    {
+      "expected": "data",
+      "text": "missing timestamp and batch identifier",
+      "model_version": "synthetic-nb-v1",
+      "team": "data",
+      "score": 0.990712,
+      "coverage": 1,
+      "known_terms": [
+        "batch",
+        "identifier",
+        "missing",
+        "timestamp"
+      ],
+      "reason": "suggested"
+    },
+    {
+      "expected": "data",
+      "text": "duplicate event database record",
+      "model_version": "synthetic-nb-v1",
+      "team": "data",
+      "score": 0.983607,
+      "coverage": 1,
+      "known_terms": [
+        "database",
+        "duplicate",
+        "event",
+        "record"
+      ],
+      "reason": "suggested"
+    },
+    {
+      "expected": "data",
+      "text": "invalid schema ingestion metadata",
+      "model_version": "synthetic-nb-v1",
+      "team": "data",
+      "score": 0.969697,
+      "coverage": 1,
+      "known_terms": [
+        "ingestion",
+        "invalid",
+        "metadata",
+        "schema"
+      ],
+      "reason": "suggested"
+    },
+    {
+      "expected": "data",
+      "text": "csv export mapping record mismatch",
+      "model_version": "synthetic-nb-v1",
+      "team": "data",
+      "score": 0.987654,
+      "coverage": 1,
+      "known_terms": [
+        "csv",
+        "export",
+        "mapping",
+        "mismatch",
+        "record"
+      ],
+      "reason": "suggested"
+    },
+    {
+      "expected": "data",
+      "text": "database query reconciliation consistency",
+      "model_version": "synthetic-nb-v1",
+      "team": "data",
+      "score": 0.941176,
+      "coverage": 1,
+      "known_terms": [
+        "consistency",
+        "database",
+        "query",
+        "reconciliation"
+      ],
+      "reason": "suggested"
+    },
+    {
+      "expected": "data",
+      "text": "import batch metadata validation",
+      "model_version": "synthetic-nb-v1",
+      "team": "data",
+      "score": 0.984615,
+      "coverage": 1,
+      "known_terms": [
+        "batch",
+        "import",
+        "metadata",
+        "validation"
+      ],
+      "reason": "suggested"
+    },
+    {
+      "expected": "operations",
+      "text": "shift plan material dispatch delay",
+      "model_version": "synthetic-nb-v1",
+      "team": "operations",
+      "score": 0.998613,
+      "coverage": 1,
+      "known_terms": [
+        "delay",
+        "dispatch",
+        "material",
+        "plan",
+        "shift"
+      ],
+      "reason": "suggested"
+    },
+    {
+      "expected": "operations",
+      "text": "coil transfer line waiting",
+      "model_version": "synthetic-nb-v1",
+      "team": "operations",
+      "score": 0.987654,
+      "coverage": 1,
+      "known_terms": [
+        "coil",
+        "line",
+        "transfer",
+        "waiting"
+      ],
+      "reason": "suggested"
+    },
+    {
+      "expected": "operations",
+      "text": "production order shift schedule",
+      "model_version": "synthetic-nb-v1",
+      "team": "operations",
+      "score": 0.996047,
+      "coverage": 1,
+      "known_terms": [
+        "order",
+        "production",
+        "schedule",
+        "shift"
+      ],
+      "reason": "suggested"
+    },
+    {
+      "expected": "operations",
+      "text": "operator handover work queue",
+      "model_version": "synthetic-nb-v1",
+      "team": "operations",
+      "score": 0.941176,
+      "coverage": 1,
+      "known_terms": [
+        "handover",
+        "operator",
+        "queue",
+        "work"
+      ],
+      "reason": "suggested"
+    },
+    {
+      "expected": "operations",
+      "text": "material flow logistics operation",
+      "model_version": "synthetic-nb-v1",
+      "team": "operations",
+      "score": 0.96,
+      "coverage": 1,
+      "known_terms": [
+        "flow",
+        "logistics",
+        "material",
+        "operation"
+      ],
+      "reason": "suggested"
+    },
+    {
+      "expected": "operations",
+      "text": "coil movement dispatch schedule",
+      "model_version": "synthetic-nb-v1",
+      "team": "operations",
+      "score": 0.990099,
+      "coverage": 1,
+      "known_terms": [
+        "coil",
+        "dispatch",
+        "movement",
+        "schedule"
+      ],
+      "reason": "suggested"
+    },
+    {
+      "expected": "abstain",
+      "text": "please take a look",
+      "model_version": "synthetic-nb-v1",
+      "team": null,
+      "score": null,
+      "coverage": 0,
+      "known_terms": [],
+      "reason": "insufficient_known_terms"
+    },
+    {
+      "expected": "abstain",
+      "text": "lunch menu tomorrow",
+      "model_version": "synthetic-nb-v1",
+      "team": null,
+      "score": null,
+      "coverage": 0,
+      "known_terms": [],
+      "reason": "insufficient_known_terms"
+    },
+    {
+      "expected": "abstain",
+      "text": "unknown issue 12345",
+      "model_version": "synthetic-nb-v1",
+      "team": null,
+      "score": null,
+      "coverage": 0,
+      "known_terms": [],
+      "reason": "insufficient_known_terms"
+    },
+    {
+      "expected": "abstain",
+      "text": "سلام این مورد را بررسی کنید",
+      "model_version": "synthetic-nb-v1",
+      "team": null,
+      "score": null,
+      "coverage": 0,
+      "known_terms": [],
+      "reason": "insufficient_known_terms"
+    },
+    {
+      "expected": "abstain",
+      "text": "motor database coil defect",
+      "model_version": "synthetic-nb-v1",
+      "team": null,
+      "score": 0.304348,
+      "coverage": 1,
+      "known_terms": [
+        "coil",
+        "database",
+        "defect",
+        "motor"
+      ],
+      "reason": "ambiguous"
+    },
+    {
+      "expected": "abstain",
+      "text": "camera record dispatch scratch",
+      "model_version": "synthetic-nb-v1",
+      "team": null,
+      "score": 0.263158,
+      "coverage": 1,
+      "known_terms": [
+        "camera",
+        "dispatch",
+        "record",
+        "scratch"
+      ],
+      "reason": "ambiguous"
+    },
+    {
+      "expected": "abstain",
+      "text": "blue sky astronomy telescope",
+      "model_version": "synthetic-nb-v1",
+      "team": null,
+      "score": null,
+      "coverage": 0,
+      "known_terms": [],
+      "reason": "insufficient_known_terms"
+    },
+    {
+      "expected": "abstain",
+      "text": "help",
+      "model_version": "synthetic-nb-v1",
+      "team": null,
+      "score": null,
+      "coverage": 0,
+      "known_terms": [],
+      "reason": "insufficient_known_terms"
+    }
+  ],
+  "scope": "Hand-authored English synthetic notes only; uncalibrated advisory scores."
+}

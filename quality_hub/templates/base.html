@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Overview{% endblock %} · Quality Operations Hub</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+{% if g.user %}
+<div class="shell">
+  <aside class="sidebar">
+    <a class="brand" href="{{ url_for('overview') }}"><span class="brand-mark">Q</span><span>Quality<span class="brand-small">OPERATIONS HUB</span></span></a>
+    <div class="workspace">WORKSPACE<span>Steel operations lab</span><small>Synthetic demonstration</small></div>
+    <nav aria-label="Main navigation">
+      <a {% if request.endpoint=='overview' %}aria-current="page"{% endif %} href="{{ url_for('overview') }}"><span class="nav-symbol">▦</span> Overview</a>
+      <a {% if request.endpoint=='process_view' %}aria-current="page"{% endif %} href="{{ url_for('process_view') }}"><span class="nav-symbol">≡</span> Process insights</a>
+      <a {% if request.endpoint=='new_incident' %}aria-current="page"{% endif %} href="{{ url_for('new_incident') }}"><span class="nav-symbol">＋</span> Record incident</a>
+      <a {% if request.endpoint=='import_report' %}aria-current="page"{% endif %} href="{{ url_for('import_report') }}"><span class="nav-symbol">⇥</span> Import inspection</a>
+    </nav>
+    <div class="sidebar-bottom"><span class="side-label">LOCAL LAB / V1</span><p>Advisory workflow. No control-system connection.</p></div>
+  </aside>
+  <div class="workspace-main">
+    <header class="topbar"><div class="breadcrumb">Quality management <span> / </span> {% block breadcrumb %}Overview{% endblock %}</div>
+      <div class="account"><span class="role">{{ g.user.role|capitalize }}</span><form action="{{ url_for('logout') }}" method="post"><input type="hidden" name="csrf" value="{{ csrf_token() }}"><button class="logout" type="submit">Sign out</button></form></div>
+    </header>
+    <main id="main">
+    {% for message in get_flashed_messages() %}<div class="notice success" role="status">{{ message }}</div>{% endfor %}
+    {% block content %}{% endblock %}
+    </main>
+    <footer>Quality Operations Hub <span>·</span> Public engineering sample <span>·</span> Fictional data only</footer>
+  </div>
+</div>
+{% else %}
+<main class="auth-shell" id="main">{% block anonymous %}{% endblock %}</main>
+{% endif %}
+</body>
+</html>

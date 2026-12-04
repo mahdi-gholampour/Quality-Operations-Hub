@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Overview{% endblock %}
+{% block content %}
+<section class="page-heading">
+  <div><p class="eyebrow">QUALITY / INCIDENT MANAGEMENT</p><h1>Operations overview</h1><p class="muted">Monitor open issues, review workload and trace incidents to their source.</p></div>
+  <div class="actions"><a class="button secondary" href="{{ url_for('import_report') }}">Import inspection</a><a class="button primary" href="{{ url_for('new_incident') }}">+ Record incident</a></div>
+</section>
+<div class="notice info"><strong>Synthetic workspace</strong> <span>All assets and batches are fictional. Model suggestions and inspection flags require human review.</span></div>
+<section class="kpis" aria-label="Incident metrics">
+  {% for label,value,caption,tone in [('Active incidents',stats.active,'Open + investigating','blue'),('High priority',stats.high,'Active incidents only','orange'),('Awaiting closure',stats.resolved,'Resolved, not closed','teal'),('Closed incidents',stats.closed,'Verified in demo workflow','neutral')] %}
+  <article class="kpi {{ tone }}"><span class="kpi-label">{{ label }}</span><strong>{{ value }}</strong><span class="small muted">{{ caption }}</span></article>
+  {% endfor %}
+</section>
+<div class="charts">
+  <section class="panel chart"><div class="section-title"><h2>Lifecycle distribution</h2><span class="small muted">{{ stats.total }} total</span></div>
+    {% for key,value in stats.counts.items() %}<div class="bar-row"><span>{{ key|capitalize }}</span><progress class="{{key}}" value="{{value}}" max="{{stats.total or 1}}">{{value}}</progress><b>{{value}}</b></div>{% endfor %}
+  </section>
+  <section class="panel chart"><div class="section-title"><h2>Active workload</h2><span class="small muted">By responsible team</span></div>
+    {% for key,value in stats.teams.items() %}<div class="bar-row"><span>{{ key|capitalize }}</span><progress value="{{value}}" max="{{stats.active or 1}}">{{value}}</progress><b>{{value}}</b></div>{% endfor %}
+  </section>
+</div>
+<section class="panel register" aria-label="Incident register">
+  <div class="section-title register-title"><div><h2>Incident register</h2><p class="small muted">{{ total }} matching {{ 'record' if total==1 else 'records' }} · newest first</p></div><a class="button secondary compact" href="{{ url_for('export', **filters) }}">Download CSV</a></div>
+  <form class="filters" method="get" action="{{ url_for('overview') }}">
+    <label class="search">Search<input name="q" value="{{filters.q}}" maxlength="100" placeholder="Title, asset or batch"></label>
+    {% for key,options in [('status',('active',)+statuses),('priority',priorities),('team',teams+('unassigned',)),('area',areas),('history',('reopened',))] %}
+    <label>{{key|capitalize}}<select name="{{key}}" aria-label="{{key|capitalize}}"><option value="all">All</option>{% for opt in options %}<option value="{{opt}}" {% if filters[key]==opt %}selected{% endif %}>{{opt|capitalize}}</option>{% endfor %}</select></label>
+    {% endfor %}
+    <div class="filter-actions"><button class="button secondary compact" type="submit">Apply</button><a class="plain" href="{{url_for('overview')}}">Reset</a></div>
+  </form>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable incident list">
+  <table><thead><tr><th>Incident / source</th><th>Asset / batch</th><th>Priority</th><th>Responsible team</th><th>Status</th></tr></thead><tbody>
+    {% for r in rows %}
+    <tr>
+      <td><a class="incident-link" href="{{url_for('detail',iid=r.id)}}">{{r.title}}</a><span class="cell-sub">QI-{{ '%04d'|format(r.id) }} · {{r.source|capitalize}}</span></td>
+      <td>{{r.asset}}<span class="cell-sub">{{r.batch}}</span></td>
+      <td><span class="chip priority-{{r.priority}}">{{r.priority|capitalize}}</span></td>
+      <td>{{ (r.team or 'unassigned')|capitalize }}</td>
+      <td><span class="chip status-{{r.status}}">{{r.status|capitalize}}</span></td>
+    </tr>
+    {% else %}<tr><td colspan="5" class="empty">No incidents match the selected filters.</td></tr>{% endfor %}
+  </tbody></table>
+  </div>
+  <div class="pagination"><span>Page {{page}} of {{pages}}</span><div class="actions">{% if page>1 %}<a class="button secondary compact" href="{{url_for('overview',page=page-1,**filters)}}">Previous</a>{% endif %}{% if page<pages %}<a class="button secondary compact" href="{{url_for('overview',page=page+1,**filters)}}">Next</a>{% endif %}</div></div>
+</section>
+{% endblock %}
