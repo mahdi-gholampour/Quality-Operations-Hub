@@ -6,9 +6,9 @@
 
 Turn an inspection observation into a **traceable, human-owned quality decision**. This local engineering sample links validated inspection records, role-based incident workflows, operational analytics and a service-recovery rehearsal.
 
-[Case study](docs/case-study.md) · [Quick start](#quick-start) · [Architecture & ERD](docs/design.md) · [Verification evidence](evidence/README.md)
+[Inspection replay](docs/reviewer-demo.md) · [Quick start](#quick-start) · [Architecture & ERD](docs/design.md) · [Verification evidence](evidence/README.md)
 
-[Engineering portfolio](https://github.com/mahdi-gholampour) · [Connected steel inspection lab](https://github.com/mahdi-gholampour/Steel-Surface-Inspection-Lab)
+Follow the fictional `CAM-03` inspection from the operator's upload to the Quality team's closure. The replay shows why a repeated file keeps one incident, who changed its state, and how the unassigned queue changes. [Watch the 19-second Chromium replay](docs/reviewer-demo.md) · [Read the case study](docs/case-study.md)
 
 ![Actual application dashboard with fictional data](evidence/dashboard.jpg)
 
@@ -49,6 +49,8 @@ The development server binds only to loopback. No paid API, cloud model, GPU, ex
 ### Try the integration
 
 The seed database already contains the incident imported from [examples/inspection.json](examples/inspection.json), copied unchanged from the public steel-lab evidence. Import it again with area **inspection**, asset **CAM-03**, batch **DEMO-2609**: the existing record is returned. Different context for the same normalized source is rejected. New valid review reports can be imported for fictional contexts; no-anomaly frames are not registered as incidents.
+
+[Replay the two-role workflow through closure and compare the backlog](docs/reviewer-demo.md#reproduce-the-workflow).
 
 ## Architecture
 
@@ -114,4 +116,4 @@ The browser test starts an isolated local server and temporary fictional databas
 
 Imported from [the public portfolio source snapshot](https://github.com/mahdi-gholampour/mahdi-gholampour/tree/238effb3b9df82210648e4bb39f7e52bd52afd45/public-projects/quality-operations-hub) (commit `238effb3b9df82210648e4bb39f7e52bd52afd45`). Original application code, tests, fixtures and recorded images are preserved; repository-specific documentation and CI were adapted for standalone use. Historical test and browser results are linked to their original runs in [evidence](evidence/README.md). The full [connected inspection experiment](https://github.com/mahdi-gholampour/mahdi-gholampour/blob/main/docs/inspection-to-incident.md) is reproduced in the parent portfolio, including a CI job that checks and runs pinned independent repositories. The steel lab produces the advisory JSON; the hub validates it and manages fictional human review. They do not connect to factory equipment. No original private code, weights, data or customer information are distributed.
 
-[Design](docs/design.md) · [Verification protocol](docs/verification.md) · [Security scope](SECURITY.md) · [Source snapshot manifest](evidence/source-snapshot.json)
+[Design](docs/design.md) · [Verification protocol](docs/verification.md) · [Security scope](SECURITY.md) · [Source snapshot manifest](evidence/source-snapshot.json) · [Engineering portfolio](https://github.com/mahdi-gholampour) · [Connected steel inspection lab](https://github.com/mahdi-gholampour/Steel-Surface-Inspection-Lab)
