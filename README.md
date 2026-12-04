@@ -67,6 +67,12 @@ flowchart LR
 
 The AI model never assigns teams, changes statuses, authorizes product release or controls equipment. Only engineers may assign or transition. Operators can create, import and read. All authorized local users can read the entire fictional workspace.
 
+## Standalone verification — recorded baseline
+
+**73 tests on each of Python 3.12 and 3.13 · 90.80% combined line/branch coverage · 9 Chromium scenarios.** [Successful run](https://github.com/mahdi-gholampour/Quality-Operations-Hub/actions/runs/47329215560) · [Structured verification record](evidence/standalone-verification.json).
+
+The first independent run also reproduced the two routing evaluations and the point-in-time recovery exercise (10 incidents, 30 retained events, authenticated read and a new authorized transition). Seven pinned runtime packages were audited with no known advisories reported in that run. These figures describe commit `48d8767`, not a claim about all future versions or production reliability.
+
 ## Recorded validation
 
 | Routing suite | Labeled notes | Correct suggestions | Labeled abstained | Expected-abstention notes | Unexpected suggestions |

@@ -1,0 +1,64 @@
+{
+  "source_commit": "48d87676d95f4f466a8550cfd6ac70d8d64c41a9",
+  "run_id": 47329215560,
+  "status": "success",
+  "python": {
+    "3.12": {
+      "tests": 73,
+      "coverage_percent": 90.79878665318503,
+      "job_id": 145028207089,
+      "artifact_id": 15837879651
+    },
+    "3.13": {
+      "tests": 73,
+      "coverage_percent": 90.79878665318503,
+      "job_id": 145028206547,
+      "artifact_id": 15838391735
+    }
+  },
+  "browser": {
+    "passed": 9,
+    "job_id": 145028206995,
+    "artifact_id": 15837789958,
+    "screenshot_sha256": {
+      "dashboard.jpg": "db8b9b5e13bad54b9ccfb2e5aa12e1b641671e2e31a644fbe57f4662185bbc39",
+      "incident.jpg": "c9a5b8e5f73ee989207397c463dd7f04ec9baf458cd704194e2e2f697c458210",
+      "mobile.jpg": "1f1e8252d8577c8e441dd4a91ccac14c98ceae29242637b9c2ef708a88e7c8b7",
+      "process-insights.jpg": "310c798b7a436840a37ffae0ff346793e3e02acfa490c4e636cfa00032072cd2",
+      "process-mobile.jpg": "f097ed0f6c0f69897149c2cbcfe0ff398ad12f7d2724dbc162abc8034d2b13c3"
+    }
+  },
+  "recovery": {
+    "snapshot": {
+      "incidents": 10,
+      "events": 30,
+      "integrity": "ok",
+      "foreign_keys": "ok",
+      "event_projection": "ok"
+    },
+    "restored_version": 2,
+    "source_version_after_snapshot": 3,
+    "post_snapshot_event_not_in_backup": true,
+    "source_payload_preserved": true,
+    "authenticated_read_http_status": 200,
+    "authorized_update_http_status": 303,
+    "recovered_version_after_update": 3,
+    "recovered_events": 31,
+    "source_unchanged_by_recovery": true
+  },
+  "evidence": {
+    "job_id": 145028207087,
+    "local_paths_checked": 56,
+    "historical_image_hashes_verified": 5,
+    "utf8_blobs_checked": 57,
+    "binary_blobs_skipped": 5,
+    "credential_pattern_matches": 0
+  },
+  "dependency_audit": {
+    "job_id": 145028207062,
+    "artifact_id": 15838306882,
+    "distributions_checked": 7,
+    "known_vulnerabilities_reported": 0
+  },
+  "scope": "Actual standalone CI and inspected artifacts for import commit only; fictional inputs, not production validation. Screenshot digests identify run artifacts, not necessarily the historical JPEGs retained in this repository."
+}
