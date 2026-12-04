@@ -4,6 +4,8 @@
 
 An inspection alert is not a quality decision. The operator needs a record to review; the engineer needs responsibility, evidence and a controlled lifecycle; a manager needs an actionable backlog and a reliable audit history.
 
+[Follow one seeded inspection through replay, assignment and closure](reviewer-demo.md).
+
 ## Design decisions
 
 | Need | Implemented control | Evidence |

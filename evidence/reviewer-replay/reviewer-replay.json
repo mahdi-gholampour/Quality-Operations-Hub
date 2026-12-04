@@ -1,0 +1,80 @@
+{
+  "app_commit": "8d9bfb7f7c23987f38c126962c3af861c8041c31",
+  "browser": "Chromium 159.0.8154.6",
+  "viewports": [
+    {
+      "width": 1280,
+      "height": 850
+    },
+    {
+      "width": 390,
+      "height": 844
+    }
+  ],
+  "fixture": "examples/inspection.json",
+  "incident_id": 10,
+  "duplicate_replay": "same record and version; unchanged backlog",
+  "record": {
+    "asset": "CAM-03",
+    "batch": "DEMO-2609",
+    "team": "quality",
+    "status": "closed",
+    "version": 5,
+    "source_digest": "5690150ddb8bfc745aca6653ea77c1737e13aa14f4b9b108b584dfc42b0b7ecb"
+  },
+  "events": [
+    {
+      "actor": "operator",
+      "kind": "created",
+      "new_value": "open",
+      "incident_version": 1
+    },
+    {
+      "actor": "engineer",
+      "kind": "assigned",
+      "new_value": "quality",
+      "incident_version": 2
+    },
+    {
+      "actor": "engineer",
+      "kind": "transition",
+      "new_value": "investigating",
+      "incident_version": 3
+    },
+    {
+      "actor": "engineer",
+      "kind": "transition",
+      "new_value": "resolved",
+      "incident_version": 4
+    },
+    {
+      "actor": "engineer",
+      "kind": "transition",
+      "new_value": "closed",
+      "incident_version": 5
+    }
+  ],
+  "unassigned_active": {
+    "initial": {
+      "denominator": 7,
+      "numerator": 2,
+      "percent": 28.6
+    },
+    "assigned": {
+      "denominator": 7,
+      "numerator": 1,
+      "percent": 14.3
+    },
+    "closed": {
+      "denominator": 6,
+      "numerator": 1,
+      "percent": 16.7
+    }
+  },
+  "unassigned_queue_csv_rows_after_close": 1,
+  "assignment_heading_top_css_px_at_390x844": 1748,
+  "artifacts_sha256": {
+    "reviewer-replay.gif": "ab74585a8f79cbac3f59b21ab3b822048589b88fbe1385abcb56ec773d779a14",
+    "reviewer-audit.jpg": "d95d33675d3844b2f87f189f66eae209df4fa3f05cef8685d13b920739609a1a"
+  }
+}
