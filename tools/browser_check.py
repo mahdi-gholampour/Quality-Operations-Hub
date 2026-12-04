@@ -32,6 +32,8 @@ def logout(page):
 
 
 def dimensions(page):
+    # A form redirect can reach the new page before its stylesheet loads.
+    page.wait_for_load_state("load")
     assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth + 1"), "Page overflows horizontally"
 
 
