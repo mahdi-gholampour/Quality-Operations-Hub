@@ -1,0 +1,157 @@
+{
+  "implementation_commit": "0d0f61ce1ec91f6a5bb398421dae1056cbc89529",
+  "fixture": {
+    "incident": "QI-0010",
+    "area": "inspection",
+    "asset": "CAM-03",
+    "batch": "DEMO-2609"
+  },
+  "screenshot_state": {
+    "role": "engineer",
+    "status": "open",
+    "team": null,
+    "version": 1
+  },
+  "baseline_mobile": {
+    "base": "8d9bfb7f7c23987f38c126962c3af861c8041c31",
+    "chromium": "156.0.8078.79",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "assignment_heading_top_px": 1748.421875,
+    "source_digest": "5690150ddb8bfc745aca6653ea77c1737e13aa14f4b9b108b584dfc42b0b7ecb",
+    "scroll_y_px": 0
+  },
+  "screenshots": {
+    "mobile-before.png": {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "sha256": "98f281c5d7c8aadd6cb68674483c25356df3940116f5049e57550e84c6241572"
+    },
+    "mobile-after.png": {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "sha256": "8be3a32f5ea3e77684dbd8c5400b32d9efc6da87f3fe4a33d55dfa7404468183"
+    },
+    "desktop-after.png": {
+      "viewport": {
+        "width": 1280,
+        "height": 850
+      },
+      "sha256": "ae229f4e3a4f3277a43687d2a7a994488ca92dbf1bd96960fa4c28a0fd8bdd60"
+    }
+  },
+  "browser": {
+    "checks": [
+      "desktop dashboard and seeded records",
+      "operator file import idempotence and read-only lifecycle",
+      "manual create and advisory routing without automatic assignment",
+      "engineer assignment, full lifecycle and five-event audit trail",
+      "filtered register and actual CSV download",
+      "imported inspection traceability and investigation",
+      "390px mobile dashboard and detail without page overflow",
+      "authenticated process insights, historical cohort and responsive backlog",
+      "process metrics drill down to matching register, CSV and mobile view",
+      "390px keyboard shortcuts, inspection lifecycle, audit and queue"
+    ],
+    "passed": 10,
+    "scope": "Real Chromium; isolated fictional databases; desktop and mobile viewports.",
+    "mobile_lifecycle": {
+      "measurements": {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "assignment_heading_top_px": 1796.421875,
+        "assignment_shortcut_top_px": 283.734375,
+        "assignment_heading_after_jump_px": 360.421875
+      },
+      "unassigned_active": {
+        "seeded": {
+          "denominator": 7,
+          "numerator": 2,
+          "percent": 28.6
+        },
+        "assigned": {
+          "denominator": 7,
+          "numerator": 1,
+          "percent": 14.3
+        },
+        "closed": {
+          "denominator": 6,
+          "numerator": 1,
+          "percent": 16.7
+        }
+      },
+      "final_version": 5,
+      "source_digest": "5690150ddb8bfc745aca6653ea77c1737e13aa14f4b9b108b584dfc42b0b7ecb",
+      "events": [
+        {
+          "incident_version": 1,
+          "actor": "operator",
+          "kind": "created",
+          "old_value": null,
+          "new_value": "open",
+          "note": "Inspection imported."
+        },
+        {
+          "incident_version": 2,
+          "actor": "engineer",
+          "kind": "assigned",
+          "old_value": null,
+          "new_value": "quality",
+          "note": "Quality will review the inspection evidence."
+        },
+        {
+          "incident_version": 3,
+          "actor": "engineer",
+          "kind": "transition",
+          "old_value": "open",
+          "new_value": "investigating",
+          "note": "Review the flagged region with the operator."
+        },
+        {
+          "incident_version": 4,
+          "actor": "engineer",
+          "kind": "transition",
+          "old_value": "investigating",
+          "new_value": "resolved",
+          "note": "Confirm the disposition against the inspection record."
+        },
+        {
+          "incident_version": 5,
+          "actor": "engineer",
+          "kind": "transition",
+          "old_value": "resolved",
+          "new_value": "closed",
+          "note": "Complete the final evidence and audit review."
+        }
+      ],
+      "queue_ids": [
+        9
+      ]
+    }
+  },
+  "qa": {
+    "python": "3.12.14",
+    "passed": 73,
+    "baseline_passed": 73,
+    "coverage": {
+      "covered_lines": 710,
+      "num_statements": 763,
+      "percent_covered": 90.79878665318503,
+      "percent_covered_display": "91",
+      "missing_lines": 53,
+      "excluded_lines": 0,
+      "num_branches": 226,
+      "num_partial_branches": 32,
+      "covered_branches": 188,
+      "missing_branches": 38
+    }
+  }
+}
