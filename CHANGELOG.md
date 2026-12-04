@@ -12,3 +12,7 @@
 
 - Record the actual first independent CI run and artifact results with source commit, job IDs, coverage and browser digests.
 - Keep historical source captures distinct from the independent runner's captures.
+
+## Public reviewer navigation
+
+- Clarify the current standalone evidence and historical context; connect the live parent reviewer guide and related public samples without implying an additional project or a factory deployment.

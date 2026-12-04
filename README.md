@@ -8,6 +8,8 @@ Turn an inspection observation into a **traceable, human-owned quality decision*
 
 [Case study](docs/case-study.md) · [Quick start](#quick-start) · [Architecture & ERD](docs/design.md) · [Verification evidence](evidence/README.md)
 
+[Engineering portfolio](https://github.com/mahdi-gholampour) · [Connected steel inspection lab](https://github.com/mahdi-gholampour/Steel-Surface-Inspection-Lab)
+
 ![Actual application dashboard with fictional data](evidence/dashboard.jpg)
 
 *Actual Chromium capture from the original portfolio, not a mockup or a factory dashboard.*
@@ -110,6 +112,6 @@ The browser test starts an isolated local server and temporary fictional databas
 
 ## Provenance and scope
 
-Imported from [the public portfolio source snapshot](https://github.com/mahdi-gholampour/mahdi-gholampour/tree/238effb3b9df82210648e4bb39f7e52bd52afd45/public-projects/quality-operations-hub) (commit `238effb3b9df82210648e4bb39f7e52bd52afd45`). Original application code, tests, fixtures and recorded images are preserved; repository-specific documentation and CI were adapted for standalone use. Historical test and browser results are linked to their original runs in [evidence](evidence/README.md). The full connected inspection experiment remains in the [parent portfolio](https://github.com/mahdi-gholampour/mahdi-gholampour/blob/238effb3b9df82210648e4bb39f7e52bd52afd45/docs/inspection-to-incident.md). No original private code, weights, data or customer information are distributed.
+Imported from [the public portfolio source snapshot](https://github.com/mahdi-gholampour/mahdi-gholampour/tree/238effb3b9df82210648e4bb39f7e52bd52afd45/public-projects/quality-operations-hub) (commit `238effb3b9df82210648e4bb39f7e52bd52afd45`). Original application code, tests, fixtures and recorded images are preserved; repository-specific documentation and CI were adapted for standalone use. Historical test and browser results are linked to their original runs in [evidence](evidence/README.md). The full [connected inspection experiment](https://github.com/mahdi-gholampour/mahdi-gholampour/blob/main/docs/inspection-to-incident.md) is reproduced in the parent portfolio, including a CI job that checks and runs pinned independent repositories. The steel lab produces the advisory JSON; the hub validates it and manages fictional human review. They do not connect to factory equipment. No original private code, weights, data or customer information are distributed.
 
 [Design](docs/design.md) · [Verification protocol](docs/verification.md) · [Security scope](SECURITY.md) · [Source snapshot manifest](evidence/source-snapshot.json)
