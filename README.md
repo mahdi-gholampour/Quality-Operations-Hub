@@ -1,18 +1,22 @@
 # Quality Operations Hub
 
-**Industrial information systems · Digital transformation · Python / Flask / SQLite**
+Turn an inspection observation into an assigned quality incident and a traceable decision. The operator imports the observation. The quality engineer reviews the evidence, takes ownership and closes the incident. Authorized operators and engineers can inspect queue changes and audit history.
 
-[![Standalone verification](https://github.com/mahdi-gholampour/Quality-Operations-Hub/actions/workflows/quality-operations.yml/badge.svg?branch=main)](https://github.com/mahdi-gholampour/Quality-Operations-Hub/actions/workflows/quality-operations.yml)
+[Replay the 19-second decision](docs/reviewer-demo.md) · [Audit still](evidence/reviewer-replay/reviewer-audit.jpg) · [Architecture and ERD](docs/design.md) · [Verification](evidence/README.md)
 
-Turn an inspection observation into a **traceable, human-owned quality decision**. This local engineering sample links validated inspection records, role-based incident workflows, operational analytics and a service-recovery rehearsal.
+**One observation stays one incident.** Replaying the fictional CAM-03 report returns the existing `QI-0010`. After assignment and closure, the unassigned share goes from **2 of 7** active incidents to **1 of 6**. The incident keeps five audit events through closure.
 
-[Inspection replay](docs/reviewer-demo.md) · [Quick start](#quick-start) · [Architecture & ERD](docs/design.md) · [Verification evidence](evidence/README.md)
+![Recorded operations dashboard with fictional incidents, lifecycle distribution and the active register](evidence/dashboard.jpg)
 
-Follow the fictional `CAM-03` inspection from the operator's upload to the Quality team's closure. The replay shows why a repeated file keeps one incident, who changed its state, and how the unassigned queue changes. [Watch the 19-second Chromium replay](docs/reviewer-demo.md) · [Read the case study](docs/case-study.md)
+*Actual recorded portfolio UI. [Mobile process insights](evidence/process-mobile.jpg) · [Recorded process insights](evidence/process-insights.jpg).*
 
-![Actual application dashboard with fictional data](evidence/dashboard.jpg)
+## Follow an incident to closure
 
-*Actual Chromium capture from the original portfolio, not a mockup or a factory dashboard.*
+1. **Inspect the input.** [The validated JSON](examples/inspection.json) links the observation to 166 flagged pixels in the generated steel-lab result.
+2. **Keep one record.** Reimport returns the existing incident. A conflicting context is rejected. Suggestions can aid review, but assignment belongs to an authorized engineer.
+3. **Decide and verify.** The engineer assigns Quality, investigates, resolves and closes. [Replay, source and audit history](docs/reviewer-demo.md) show the same incident and decision trail. [Structured replay evidence](evidence/reviewer-replay/reviewer-replay.json).
+
+This AI-assisted portfolio engineering sample uses fictional records and roles. Work/Codex checked the original media and replay provenance for this presentation. It demonstrates validated intake, human decisions, auditable transitions and a local recovery rehearsal. See [the case study](docs/case-study.md) and [recovery rehearsal](docs/recovery-rehearsal.md).
 
 ## What the system demonstrates
 
@@ -23,10 +27,6 @@ Follow the fictional `CAM-03` inspection from the operator's upload to the Quali
 | Operational decisions | [Process insights](evidence/process-insights.jpg), [mobile view](evidence/process-mobile.jpg), [filtered CSV](tests/test_web.py) |
 | Applied AI | [Advisory routing with abstention](evidence/README.md#advisory-routing-evaluation); human assignment only |
 | Service resilience | [Point-in-time recovery rehearsal](docs/recovery-rehearsal.md) |
-
-![Actual process insights view](evidence/process-insights.jpg)
-
-**Evidence boundary:** AI-assisted engineering demonstration using fictional users, assets, batches, and generated inspection records. It is not a deployed industrial product, independent proof of owner proficiency, or a claim of factory ROI. No private research assets are included.
 
 ## Quick start
 
